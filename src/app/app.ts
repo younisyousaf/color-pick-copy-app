@@ -1,12 +1,20 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('color-picker-app');
+  selectedColor = signal('#3498db')
+
+  onColorChange(newColor: string){
+    this.selectedColor.set(newColor)
+  }
+
+  copyColor(){
+    navigator.clipboard.writeText(this.selectedColor())
+    alert('Color copied: ' + this.selectedColor())
+  }
 }
